@@ -1,0 +1,36 @@
+<div class="bg-white min-h-screen">
+  <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-8">My Orders</h1>
+
+    <div class="space-y-8">
+       @for (order of orders; track order.orderId) {
+          <div class="bg-white border border-gray-200 shadow-sm rounded-lg overflow-hidden">
+             <div class="bg-gray-50 px-4 py-4 sm:px-6 flex justify-between items-center">
+                <div>
+                   <p class="text-sm font-medium text-gray-500">Order #{{ order.orderId }}</p>
+                   <p class="text-sm text-gray-500">{{ order.date | date:'medium' }}</p>
+                </div>
+                <div>
+                   <span class="text-lg font-bold text-gray-900">\${{ order.total }}</span>
+                </div>
+             </div>
+             <div class="px-4 py-4 sm:px-6">
+                <ul class="divide-y divide-gray-200">
+                   @for (item of order.items; track item.isbn) {
+                      <li class="py-3 flex justify-between">
+                         <div class="flex items-center">
+                            <span class="text-gray-900 font-medium">{{ item.title }}</span>
+                            <span class="ml-2 text-gray-500 text-sm">x {{ item.quantity }}</span>
+                         </div>
+                         <span class="text-gray-900">\${{ item.price }}</span>
+                      </li>
+                   }
+                </ul>
+             </div>
+          </div>
+       } @empty {
+          <p class="text-gray-500">No past orders found.</p>
+       }
+    </div>
+  </div>
+</div>

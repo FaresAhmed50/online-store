@@ -1,0 +1,237 @@
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-blob"></div>
+    <div class="hero-content">
+        <!-- Animated Images (Left Side) -->
+        <div class="hero-images">
+            <!-- Back Tablet -->
+            <div class="tablet tablet-back">
+                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=80" alt="Book 1">
+            </div>
+            <!-- Front Tablet -->
+            <div class="tablet tablet-front">
+                <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=600&q=80" alt="Book 2">
+            </div>
+            <!-- Decorative Red Leaf -->
+            <svg style="position: absolute; right: 0; top: 20px; width: 60px; fill: #FF5B5B;" viewBox="0 0 24 24"><path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/></svg>
+        </div>
+
+        <!-- Text Content (Right Side) -->
+        <div class="hero-text">
+            <h4>Editor Choice</h4>
+            <h1>Top 10 Books <br> To Make It A <br> <span class="highlight-red">Great Year</span></h1>
+            <p style="color: #666; margin-bottom: 30px;">
+                Discover the best books of 2024 selected by our editorial team.
+            </p>
+            <button class="btn-shop" (click)="loadBooks()">Shop Now ></button>
+        </div>
+    </div>
+</section>
+
+<!-- Features Icons -->
+<div class="features-row">
+    <div class="feature-item">
+        <div style="font-size: 40px; margin-bottom: 10px;">📖</div>
+        <h3>Selection</h3>
+        <p>We have more than 13 million titles to choose from.</p>
+    </div>
+    <div class="feature-item">
+        <div style="font-size: 40px; margin-bottom: 10px;">💳</div>
+        <h3>Purchasing Power</h3>
+        <p>With Wish Lists you can choose to be notified instantly.</p>
+    </div>
+    <div class="feature-item">
+        <div style="font-size: 40px; margin-bottom: 10px;">♻️</div>
+        <h3>Used & New Books</h3>
+        <p>If there is no demand for a book, we will recycle it.</p>
+    </div>
+    <div class="feature-item">
+        <div style="font-size: 40px; margin-bottom: 10px;">🚚</div>
+        <h3>Shipping & More</h3>
+        <p>Free shipping on orders over $50 to your door.</p>
+    </div>
+</div>
+
+<!-- Featured Books Grid (Dynamic) -->
+<h2 class="section-title">Featured Books</h2>
+
+<div class="max-w-7xl mx-auto px-4 mb-8 text-center">
+    <!-- Search Filters -->
+    <div class="flex flex-col sm:flex-row justify-center space-y-2 sm:space-y-0 sm:space-x-4 mb-8">
+      <input type="text" placeholder="Search by title or ISBN..." [(ngModel)]="searchQuery" (keyup.enter)="loadBooks()"
+             class="border border-gray-300 rounded-full px-5 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-red-400 w-full max-w-md">
+      
+      <select [(ngModel)]="selectedCategory" (change)="loadBooks()"
+              class="border border-gray-300 rounded-full px-5 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-red-400">
+        <option value="">All Categories</option>
+        <option value="Science">Science</option>
+        <option value="Art">Art</option>
+        <option value="Religion">Religion</option>
+        <option value="History">History</option>
+        <option value="Geography">Geography</option>
+      </select>
+
+      <button (click)="loadBooks()" class="bg-red-500 text-white px-8 py-3 rounded-full text-sm font-bold hover:bg-red-600 transition-colors">Search</button>
+    </div>
+</div>
+
+<div class="book-grid">
+    @for (book of books(); track book.ISBN) {
+    <div class="book-card group cursor-pointer">
+        <div class="book-cover relative">
+             <!-- Using random Unsplash images but hashed by ISBN to keep them consistent-ish or just random -->
+            <img [src]="'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80'" alt="Book Cover" class="w-full h-full object-cover">
+             <!-- Hover Overlay for actions -->
+            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all flex items-center justify-center opacity-0 group-hover:opacity-100">
+                @if (book.Book_Quantity > 0) {
+                    <button (click)="addToCart(book)" class="bg-white text-gray-900 px-6 py-2 rounded-full font-bold shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all hover:bg-red-500 hover:text-white">
+                        Add to Cart
+                    </button>
+                } @else {
+                     <span class="bg-gray-800 text-white px-4 py-2 rounded-full text-sm">Out of Stock</span>
+                }
+            </div>
+        </div>
+        <div class="book-title mt-3">{{ book.Book_Title }}</div>
+        <div class="book-author">by {{ book.Authors }}</div>
+        <div class="book-price">\${{ book.Selling_price }}</div>
+    </div>
+    }
+</div>
+
+@if (books().length === 0) {
+    <div class="text-center text-gray-400 mt-10 mb-20 text-lg">No books found matching your criteria.</div>
+}
+
+<!-- Feature Author -->
+<section class="author-section">
+    <div class="author-bio">
+        <p style="color: var(--primary-red); font-weight: 600; letter-spacing: 1px;">FEATURED AUTHOR</p>
+        <h2>Jessica <br> Munoz</h2>
+        <p>Janice Hallett is a British author, screenwriter and an award-winning journalist, best known for her phenomenally successful debut thriller "The Appeal".</p>
+        <p>Before her breakout entry into the realms of crime fiction, Janice Hallett worked as a journalist, magazine editor and speech writer for the Cabinet Office.</p>
+        <a href="#" class="btn-shop" style="background: var(--primary-red); color: white;">View Profile ></a>
+    </div>
+    
+    <div class="author-img-wrap">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80&fit=crop" class="author-center-img" alt="Author">
+        <div class="overlay-text">
+            16 Days Last<br>Forever
+        </div>
+    </div>
+
+    <div class="author-books">
+        <div class="book-card">
+            <div class="book-cover" style="height: 200px;"><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300" alt="Book"></div>
+            <div class="book-title" style="font-size: 14px;">Her Final Goodbye</div>
+            <div class="book-price" style="font-size: 14px;">$489.44</div>
+        </div>
+        <div class="book-card">
+            <div class="book-cover" style="height: 200px;"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=300" alt="Book"></div>
+            <div class="book-title" style="font-size: 14px;">Dire Wolf Stakes</div>
+            <div class="book-price" style="font-size: 14px;">$553.00</div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="testimonials-bg"></div>
+    <div class="testimonial-content">
+        <!-- Left Card -->
+        <div class="testimonial-card">
+            <div style="text-align: center; color: #999; text-transform: uppercase; font-size: 12px; letter-spacing: 2px; margin-bottom: 30px;">What people saying!</div>
+            <div class="quote-text">
+                "Excellent service. The books were wrapped securely and arrived in pristine condition. I sent an email after to books arrived to ask about the author."
+            </div>
+            <div style="text-align: center; font-size: 13px; font-weight: 700; color: #333;">ELLIE A. <span style="color: #999; font-weight: 400;">/ NEW YORK</span></div>
+            <div style="text-align:center; margin-top:30px;">
+                <span style="color:#ddd; font-size:40px;">•</span>
+                <span style="color:var(--primary-red); font-size:40px;">•</span>
+                <span style="color:#ddd; font-size:40px;">•</span>
+            </div>
+        </div>
+        <!-- Right Illustration -->
+        <div class="illustration-right">
+            <img src="https://img.freepik.com/free-vector/floating-books-concept-illustration_114360-1994.jpg?w=800" alt="Reading Illustration">
+        </div>
+    </div>
+</section>
+
+<!-- Shop by Category -->
+<section class="categories-section">
+    <div class="cat-header">
+        <h2 style="font-family: 'Jost', sans-serif; font-size: 36px;">Shop by Category</h2>
+        <a href="#" style="background: var(--primary-red); color: #fff; padding: 10px 25px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 14px;">View All ></a>
+    </div>
+    
+    <div class="category-grid">
+        <div class="cat-item">
+            <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=200" class="cat-img">
+            <div class="cat-info">
+                <h3>Biographies</h3>
+                <div class="cat-links">
+                    <a href="#">Historical</a>
+                    <a href="#">Modern</a>
+                    <a href="#">Sports</a>
+                </div>
+                <a href="#" class="view-more-link">View More ></a>
+            </div>
+        </div>
+
+        <div class="cat-item">
+            <img src="https://images.unsplash.com/photo-1629196914375-f7e48f477b6d?w=200" class="cat-img">
+            <div class="cat-info">
+                <h3>Children's Books</h3>
+                <div class="cat-links">
+                    <a href="#">Action & Adventure</a>
+                    <a href="#">Animals</a>
+                    <a href="#">Humor</a>
+                </div>
+                <a href="#" class="view-more-link">View More ></a>
+            </div>
+        </div>
+
+        <div class="cat-item">
+            <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=200" class="cat-img">
+            <div class="cat-info">
+                <h3>Literature</h3>
+                <div class="cat-links">
+                    <a href="#">Classics</a>
+                    <a href="#">Contemporary</a>
+                    <a href="#">Foreign</a>
+                </div>
+                <a href="#" class="view-more-link">View More ></a>
+            </div>
+        </div>
+
+        <div class="cat-item">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=200" class="cat-img">
+            <div class="cat-info">
+                <h3>Mystery</h3>
+                <div class="cat-links">
+                    <a href="#">Crime</a>
+                    <a href="#">Detective</a>
+                    <a href="#">Suspense</a>
+                </div>
+                <a href="#" class="view-more-link">View More ></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Community Banner -->
+<section class="community-section">
+    <div class="community-banner">
+        <div class="comm-text">
+            <h2>Join the community</h2>
+            <p style="font-size: 16px; margin-bottom: 30px; opacity: 0.9; max-width: 400px;">Enter your email address to receive regular updates, as well as news on upcoming events and specific offers.</p>
+            <form class="subscribe-form">
+                <input type="email" placeholder="Your email address">
+                <button type="button">Subscribe ></button>
+            </form>
+        </div>
+        <img src="https://img.freepik.com/free-vector/book-readers-concept_74855-6263.jpg?w=900" class="comm-img" alt="Community">
+    </div>
+</section>
